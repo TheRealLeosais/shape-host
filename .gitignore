@@ -1,0 +1,6 @@
+# game/ artifacts
+game/backup/
+game/lib/
+game/*.lps
+game/*.res
+game/shape_host
