@@ -17,7 +17,7 @@ The simplest way to compile it with no (known) issues is in the Lazarus editor. 
 
 If you get a prompt asking something in the line of "Open the project" or some other weird message, pick the Open Project option, any other will either Cancel the operation or open only that file as a file to be edited.
 
-- Compile the game (keyboard shortcut either F8 or F9), F8 won't open the game as well, it will run but show the `shape_host.lpr` file content. If you prefer the game to actually run use F9 as that spawns the window that you can interact with.
+- Compile the game (keyboard shortcut either Ctrl+F9 or F9), Ctrl+F9 won't open the game, just compile it. If you prefer the game to actually run use F9 as that spawns the window that you can interact with.
 
 The other way to build the game is through the `lazbuild` command, it should install alongside with Lazarus itself. This is why a terminal emulator is an optional requirement. The following command is tested to work on my system, which as this document has said before, is a Linux system, it should work across all Linux and Unix-like systems.
 
@@ -25,7 +25,7 @@ The other way to build the game is through the `lazbuild` command, it should ins
 lazbuild "$(pwd)/game/shape_host.lpi"
 ```
 
-You might need to add the flag `--widgetset=qt5` before the path to the `shape_host.lpi` file. This seems to be a quirk of how lazbuild works, Lazarus works with the Qt widgetset just fine with no issues, but lazbuild needs you to spesify, otherwise (at least for me) it defaulted to GTK2, which I don't know if it's even maintained anymore since Cinnamon uses mostly GTK3 and Gnome has long since moved to GTK4+libAdwaita.
+You might need to add the flag `--widgetset=qt5` before the path to the `shape_host.lpi` file. This seems to be a quirk of how lazbuild works, Lazarus works with the Qt widgetset just fine with no issues, but lazbuild needs you to specify, otherwise (at least for me) it defaulted to GTK2, which I don't know if it's even maintained anymore since Cinnamon uses mostly GTK3 and Gnome has long since moved to GTK4+libAdwaita.
 
 If you get Hints when using lazbuild, I think it's safe to ignore them as they are most likely just widgetset things. If the hint/warning/error persists even in the Lazarus editor then report them.
 

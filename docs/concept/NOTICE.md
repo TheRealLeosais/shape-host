@@ -12,7 +12,7 @@ These contain documents I write that overrule the original for whatever reason, 
 
 ## Note for reading
 
-These documents are images of what I wrote in-person; I prefer pen-and-paper. If you cannot read the document or my terrible hand writing then just say so and I'll try to clarify them, but I am **ABSOLUTELY NOT** rewriting these in a digital form, that will take up time that I don't care to invest into files I already made and have in my prefered format. If anyone else wants to do it though you're more than welcome as it helps people out.
+These documents are images of what I wrote in-person; I prefer pen-and-paper. If you cannot read the document or my terrible handwriting then just say so and I'll try to clarify them, but I am **ABSOLUTELY NOT** rewriting these in a digital form, that will take up time that I don't care to invest into files I already made and have in my preferred format. If anyone else wants to do it though you're more than welcome as it helps people out.
 
 ## Terminology
 

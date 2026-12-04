@@ -22,7 +22,7 @@ When contributing, please start your contribution with one of the category names
 
 Use Issues for all things unless you have actual changes to the files, for example if you implemented a feature yourself and want it added to the repo then use a Pull Request.
 
-Of course this all works off the assumption you're using a Linux system, but you're not limited to them, if you have a contribution for specific platforms then feel free to talk about it. **Of course this comes with a caveat:** I will only accept platform contributions for platforms I can either run the program on myself (hense Linux distros and Windows), but if you will take on the burden of testing platforms I don't (because I literally can't) then you can add those patches without worry.
+Of course this all works off the assumption you're using a Linux system, but you're not limited to them, if you have a contribution for specific platforms then feel free to talk about it. **Of course this comes with a caveat:** I will only accept platform contributions for platforms I can either run the program on myself (hence Linux distros and Windows), but if you will take on the burden of testing platforms I don't (because I literally can't) then you can add those patches without worry.
 
 ## Contribution Categories
 
@@ -36,7 +36,7 @@ Technically these still need code, but this includes things that are huge-ish, l
 
 **Bug:**
 
-I'm putting this in its own category, not really because I have to, but it makes identifying contributions easier. I feel like this is self-explanitory though.
+I'm putting this in its own category, not really because I have to, but it makes identifying contributions easier. I feel like this is self-explanatory though.
 
 **GUI:**
 

@@ -8,6 +8,8 @@ There is currently not much to say about it as the game itself barely exists.
 
 Currently undoable, no end-user executables exist yet.
 
+For more information, refer to `docs/user/download.md`
+
 ## Build
 
 You'll need:
@@ -29,6 +31,16 @@ lazbuild "$(pwd)/game/shape_host.lpi"
 Note this command may not run, like on my system where I need to add the `--widgetset=qt5` flag before the path for it to work. This has to do with widgetsets being weird and Lazarus for some reason still defaulting to older widgetsets that not everyone has installed.
 
 Any Hints you get from the `lazbuild` command can probably safely be ignored since they're probably to do with the widgetset change, if the same hints appear in the Lazarus app itself when compiling then they need to be looked at.
+
+For more information, refer to `docs/developer/build.md`
+
+## Contributing
+
+Depending on what you wish to contribute or your technical skill, you should refer to these two documents:
+
+`docs/user/contributing.md`
+
+`docs/developer/contributing.md`
 
 ## Branching Scheme
 
