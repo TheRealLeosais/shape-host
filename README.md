@@ -48,6 +48,8 @@ Depending on what you wish to contribute or your technical skill, you should ref
 
 **dev:** Active development of the game, preferably you don't build this, but I can't stop you.
 
+dev is merged into main every night, so if the branches look identical, that's intended.
+
 ## Licence
 
 The game is licenced under the GPLv3-or-later. I have no reason to keep what is effectively a tech demo private.
