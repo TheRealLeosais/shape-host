@@ -24,13 +24,25 @@ unit main;
 interface
 
 uses
- Classes, SysUtils, Forms, Controls, Graphics, Dialogs;
+ Classes, SysUtils, Forms, Controls, Graphics, Dialogs, game;
 
 type
 
+ TFrameKind = (fkGame);
+
+ { TfrmMain }
  TfrmMain = class(TForm)
 
+  procedure FormCreate(Sender: TObject);
+  procedure FormPaint(Sender: TObject);
+  procedure FormShow(Sender: TObject);
+
  private
+
+  fStarted: Boolean;
+  fCurrent: TFrame;
+
+  procedure SwitchFrame(fraKind: TFrameKind);
 
  public
 
@@ -42,5 +54,87 @@ var
 implementation
 
 {$R *.lfm}
+
+{ TfrmMain }
+
+
+procedure TfrmMain.FormCreate(Sender: TObject);
+
+begin
+
+ fStarted := False;
+ fCurrent := NIL;
+
+end;
+
+procedure TfrmMain.FormPaint(Sender: TObject);
+
+begin
+
+ if fStarted = True then
+  begin
+
+   Exit;
+
+  end;
+
+ if fCurrent IS TfraGame then
+  begin
+
+   fStarted := True;
+
+   TfraGame(fCurrent).Pause(False);
+
+  end;
+
+end;
+
+procedure TfrmMain.FormShow(Sender: TObject);
+
+begin
+
+ SwitchFrame(fkGame);
+
+end;
+
+procedure TfrmMain.SwitchFrame(fraKind: TFrameKind);
+
+begin
+
+ if fCurrent <> NIL then
+  begin
+
+   fCurrent.Visible := False;
+
+   FreeAndNil(fCurrent);
+
+  end;
+
+ CASE fraKind OF
+
+  fkGame:
+   begin
+
+    fCurrent := TfraGame.Create(Self);
+
+   end;
+
+  else
+   begin
+
+    Exit;
+
+   end;
+
+ END;
+
+ fCurrent.Parent := Self;
+
+ fCurrent.Align := alClient;
+ fCurrent.Visible := True;
+
+ fStarted := False;
+
+end;
 
 end.

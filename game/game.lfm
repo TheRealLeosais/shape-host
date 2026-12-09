@@ -1,0 +1,22 @@
+object fraGame: TfraGame
+  Left = 0
+  Height = 480
+  Top = 0
+  Width = 640
+  HorzScrollBar.Visible = False
+  VertScrollBar.Visible = False
+  ClientHeight = 480
+  ClientWidth = 640
+  LCLVersion = '4.8.0.0'
+  TabOrder = 0
+  Visible = False
+  DesignLeft = 339
+  DesignTop = 30
+  object Label1: TLabel
+    Left = 303
+    Height = 18
+    Top = 190
+    Width = 137
+    Caption = 'Game Frame showing!'
+  end
+end
