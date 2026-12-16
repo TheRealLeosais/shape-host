@@ -12,11 +12,23 @@ object fraGame: TfraGame
   Visible = False
   DesignLeft = 339
   DesignTop = 30
-  object Label1: TLabel
-    Left = 303
-    Height = 18
-    Top = 190
-    Width = 137
-    Caption = 'Game Frame showing!'
+  object Shape: TShape
+    Left = 168
+    Height = 75
+    Top = 348
+    Width = 75
+  end
+  object shpFloor: TShape
+    Tag = 1
+    Left = 0
+    Height = 57
+    Top = 423
+    Width = 640
+    Align = alBottom
+  end
+  object tmrJump: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = tmrJumpTimer
   end
 end

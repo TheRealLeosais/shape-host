@@ -34,6 +34,9 @@ type
  TfrmMain = class(TForm)
 
   procedure FormCreate(Sender: TObject);
+  procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+  procedure FormKeyPress(Sender: TObject; var Key: Word);
+  procedure FormKeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
   procedure FormPaint(Sender: TObject);
   procedure FormShow(Sender: TObject);
 
@@ -64,6 +67,47 @@ begin
 
  fStarted := False;
  fCurrent := NIL;
+
+end;
+
+procedure TfrmMain.FormKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+
+begin
+
+ if fCurrent IS TfraGame then
+  begin
+
+   (fCurrent AS TfraGame).HandleKeyDown(Key, Shift);
+
+  end;
+
+end;
+
+procedure TfrmMain.FormKeyPress(Sender: TObject; var Key: Word);
+
+begin
+
+ if fCurrent IS TfraGame then
+  begin
+
+   (fCurrent AS TfraGame).HandleKeyPress(Key);
+
+  end;
+
+end;
+
+procedure TfrmMain.FormKeyUp(Sender: TObject; var Key: Word; Shift: TShiftState
+  );
+
+begin
+
+ if fCurrent IS TfraGame then
+  begin
+
+   (fCurrent AS TfraGame).HandleKeyUp(Key, Shift);
+
+  end;
 
 end;
 

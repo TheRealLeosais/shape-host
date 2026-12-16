@@ -545,6 +545,9 @@ object frmMain: TfrmMain
   ShowInTaskBar = stAlways
   LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnKeyUp = FormKeyUp
   OnPaint = FormPaint
   OnShow = FormShow
 end
