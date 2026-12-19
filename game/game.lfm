@@ -31,4 +31,15 @@ object fraGame: TfraGame
     Interval = 100
     OnTimer = tmrJumpTimer
   end
+  object tmrCooldown: TTimer
+    Enabled = False
+    OnTimer = tmrCooldownTimer
+    Left = 32
+  end
+  object tmrFlash: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = tmrFlashTimer
+    Left = 64
+  end
 end

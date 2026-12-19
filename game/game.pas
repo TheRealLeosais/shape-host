@@ -24,7 +24,7 @@ unit game;
 interface
 
 uses
- Classes, SysUtils, Forms, Controls, LCLType, ExtCtrls;
+ Classes, SysUtils, Forms, Controls, Graphics, LCLType, ExtCtrls;
 
 type
 
@@ -34,16 +34,29 @@ type
   Shape: TShape;
   shpFloor: TShape;
 
+  tmrCooldown: TTimer;
+  tmrFlash: TTimer;
   tmrJump: TTimer;
 
+  procedure tmrCooldownTimer(Sender: TObject);
+  procedure tmrFlashTimer(Sender: TObject);
   procedure tmrJumpTimer(Sender: TObject);
 
  private
 
   fCrouching: Boolean;
   fGrounded: Boolean;
+  fIdle: Boolean;
 
+  fCooldown: Integer;
+  fDirection, fDash: Integer;
+  fFlash: Integer;
   fJump: Integer;
+                                                                                             
+
+  fPreviousCol: TColor;
+
+  function PlatformBelow: TControl;
 
  public
 
@@ -61,6 +74,7 @@ end;
 const
  BaseSpeed = 24;
  CrouchSpeed = 12;
+ DashSpeed = 96;
  FallSpeed = 24;
  JumpHeight = 150;
 
@@ -73,11 +87,42 @@ implementation
 procedure TfraGame.tmrJumpTimer(Sender: TObject);
 
 var
- I: Integer;
  iBottom: Integer;
  ctrlPlatform: TControl;
 
 begin
+
+ if fDash > 0 then
+  begin
+
+   Shape.Left := Shape.Left + (fDirection * DashSpeed);
+
+   DEC(fDash);
+
+   if fDash = 0 then
+    begin
+
+     fCooldown := 0;
+
+     tmrCooldown.Enabled := True;
+
+    end;
+
+   if fJump = 0 then
+    begin
+
+     if fDash = 0 then
+      begin
+
+       tmrJump.Enabled := False;
+
+      end;
+
+     Exit;
+
+    end;
+
+  end;
 
  INC(fJump);
 
@@ -111,42 +156,21 @@ begin
 
     iBottom := Shape.Top + Shape.Height + FallSpeed;
 
-    ctrlPlatform := NIL;
+    ctrlPlatform := PlatformBelow;
 
-    for I := 0 to ControlCount - 1 do
-     begin
-
-      if Controls[I].Tag <> 1 then
-       begin
-
-        Continue;
-
-       end;
-
-      if (Shape.Left < Controls[I].Left + Controls[I].Width) AND
-       (Shape.Left + Shape.Width > Controls[I].Left) AND
-       (Shape.Top + Shape.Height <= Controls[I].Top) AND
-       (iBottom >= Controls[I].Top) then
-       begin
-
-        if (ctrlPlatform = NIL) OR (Controls[I].Top < ctrlPlatform.Top) then
-         begin
-
-          ctrlPlatform := Controls[I];
-
-         end;
-
-       end;
-
-     end;
-
-    if ctrlPlatform <> NIL then
+    if (ctrlPlatform <> NIL) AND (iBottom >= ctrlPlatform.Top) then
      begin
 
       Shape.Top := ctrlPlatform.Top - Shape.Height;
       fGrounded := True;
       fJump := 0;
-      tmrJump.Enabled := False;
+
+      if fDash = 0 then
+       begin
+
+        tmrJump.Enabled := False;
+
+       end;
 
      end
       else
@@ -162,6 +186,86 @@ begin
 
 end;
 
+procedure TfraGame.tmrCooldownTimer(Sender: TObject);
+
+begin
+
+ INC(fCooldown);
+
+ CASE fCooldown OF
+
+  5:
+   begin
+
+    fCooldown := 0;
+    tmrCooldown.Enabled := False;
+
+   end;
+
+  else
+   begin
+
+    Exit;
+
+   end;
+
+ END;
+
+end;
+
+procedure TfraGame.tmrFlashTimer(Sender: TObject);
+
+begin
+
+ DEC(fFlash);
+
+ if fFlash = 0 then
+  begin
+
+   Shape.Brush.Color := fPreviousCol;
+
+   tmrFlash.Enabled := False;
+
+  end;
+
+end;
+
+function TfraGame.PlatformBelow: TControl;
+
+var
+ I: Integer;
+ ctrlTest: TControl;
+
+begin
+
+ Result := NIL;
+
+ for I := 0 to ControlCount - 1 do
+  begin
+
+   if Controls[I].Tag <> 1 then
+    begin
+
+     Continue;
+
+    end;
+
+   ctrlTest := Controls[I];
+
+   if (Shape.Left < ctrlTest.Left + ctrlTest.Width) AND
+    (Shape.Left + Shape.Width > ctrlTest.Left) AND
+    (Shape.Top + Shape.Height <= ctrlTest.Top) AND
+    ((Result = NIL) OR (ctrlTest.Top < Result.Top)) then
+    begin
+
+     Result := ctrlTest;
+
+    end;
+
+  end;
+
+end;
+
 constructor TfraGame.Create(TheOwner: TComponent);
 
 begin
@@ -170,8 +274,13 @@ begin
 
  fCrouching := False;
  fGrounded := True;
+ fIdle := True;
  fPaused := True;
 
+ fCooldown := 0;
+ fDirection := 0;
+ fDash := 0;
+ fFlash := 0;
  fJump := 0;
 
 end;
@@ -184,6 +293,9 @@ begin
 
   Ord('A'), Ord('a'), VK_LEFT:
    begin
+
+    fIdle := False;
+    fDirection := -1;
 
     CASE fCrouching OF
 
@@ -207,6 +319,9 @@ begin
 
   Ord('D'), Ord('d'), VK_RIGHT:
    begin
+
+    fIdle := False;
+    fDirection := 1;
 
     CASE fCrouching OF
 
@@ -258,6 +373,9 @@ end;
 
 procedure TfraGame.HandleKeyPress(var Key: Word);
 
+var
+ ctrlPlatform: TControl;
+
 begin
 
  CASE Key OF
@@ -265,6 +383,62 @@ begin
   Ord('W'), Ord('w'), VK_UP, VK_SPACE:
    begin
 
+    tmrJump.Enabled := True;
+
+   end;
+
+  Ord('S'), Ord('s'), VK_DOWN:
+   begin
+
+    if fGrounded = True then
+     begin
+
+      Exit;
+
+     end;
+
+    ctrlPlatform := PlatformBelow;
+
+    if ctrlPlatform <> NIL then
+     begin
+
+      Shape.Top := ctrlPlatform.Top - Shape.Height;
+      fGrounded := True;
+      fJump := 0;
+      tmrJump.Enabled := False;
+
+     end;
+
+   end;
+
+  VK_SHIFT, Ord('E'), Ord('e'):
+   begin
+
+    if (fIdle = True) OR (fCrouching = True) OR (fDash > 0) then
+     begin
+
+      Exit;
+
+     end;
+
+    if tmrCooldown.Enabled = True then
+     begin
+
+      if fFlash = 0 then
+       begin
+
+        fPreviousCol := Shape.Brush.Color;
+        Shape.Brush.Color := clSilver;
+        fFlash := 2;
+        tmrFlash.Enabled := True;
+
+       end;
+
+      Exit;
+
+     end;
+
+    fDash := 2;
     tmrJump.Enabled := True;
 
    end;
@@ -293,6 +467,13 @@ begin
 
     Shape.Top := Shape.Top - Shape.Height;
     Shape.Height := 75;
+
+   end;
+
+  Ord('A'), Ord('a'), VK_LEFT, Ord('D'), Ord('d'), VK_RIGHT:
+   begin
+
+    fIdle := True;
 
    end;
 
